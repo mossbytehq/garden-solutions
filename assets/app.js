@@ -259,6 +259,9 @@
 
   function renderOrder() {
     const c = calc();
+    const isSample = !!order.sample && c.lines.length > 0;
+    $('#head-label').textContent = isSample ? 'Sample order:' : 'Your order:';
+    $('#head-label').className = isSample ? 'max-sm:block max-sm:text-xs' : 'max-sm:sr-only';
     $('#head-count').textContent = plural(c.trays, 'tray');
     $('#o-sample').textContent = order.sample && c.lines.length ? `Sample order: ${order.sample}. Change anything.` : '';
     $('#o-clear').hidden = !c.lines.length;
@@ -273,7 +276,7 @@
     let alert = '';
     if (c.short.length) {
       const b = bestWeek(c.lines);
-      alert = `<div class="rounded-lg border border-leek/40 p-4"><p class="flex gap-2 font-medium">${ico('warn', 'mt-0.5 text-leek')}<span>${plural(c.short.length, 'line')} can't be filled from the stock listed for the week of ${WEEKS[order.week].short}.</span></p>
+      alert = `<div class="rounded-lg border border-leek/40 p-4"><p class="flex gap-2 font-medium">${ico('warn', 'mt-0.5 text-leek')}<span>${plural(c.short.length, 'line')} can't be filled from the stock listed for the week of ${WEEKS[order.week].short}, as of ${snapshot}.</span></p>
         ${b !== undefined ? `<button type="button" class="txt txt-i mt-1 min-h-11" data-move="${b}">${ico('cal')}Move order to the week of ${WEEKS[b].short}</button>` : '<p class="mt-1 text-sm text-soft">No single week covers every line. Lower a quantity or ask staff about a split shipment.</p>'}</div>`;
     }
     $('#o-alert').innerHTML = alert;
@@ -333,7 +336,7 @@
     if (!okS || !okZ) { $(okS ? '#o-zip' : '#o-state').focus(); return; }
     const issues = [];
     if (c.trays < c.min) issues.push(`This order is ${plural(c.min - c.trays, 'tray')} below the ${c.min}-tray minimum.`);
-    if (c.short.length) issues.push(`${plural(c.short.length, 'line')} can't be filled from the stock listed for this week.`);
+    if (c.short.length) issues.push(`${plural(c.short.length, 'line')} can't be filled from the stock listed for this week, as of ${snapshot}.`);
     const d = $('#preview-dialog');
     d.innerHTML = `<div class="p-6 sm:p-8">
       <p class="flex items-center gap-2 rounded-md bg-lime px-4 py-2.5 font-medium text-firdeep">${ico('info')}Demo only. This request has not been sent.</p>
@@ -361,6 +364,7 @@
       <p class="mt-4 leading-relaxed">${esc(p.blurb || grow[p.type] + '.')}</p>
       ${p.brand === 'Living Canvas' || p.hasLC ? '<p class="mt-3 flex gap-2 text-sm leading-relaxed text-soft">' + ico('truck', 'mt-0.5') + '<span>Ships by FedEx Freight. Orders with Living Canvas need 32 trays in total.</span></p>' : ''}
       <ul class="mt-4 divide-y divide-line border-y border-line" data-options="${p.options.map((o) => o.id).join(' ')}">${p.options.map((o) => optionRow(o, 'dialog')).join('')}</ul>
+      <p class="mt-3 text-sm text-soft">Ship dates are a stock snapshot from ${snapshot}, not live inventory.</p>
       <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><button type="button" class="btn-fir" data-close>${ico('x')}Close</button>
       <a class="txt txt-i min-h-11" href="${esc(p.page)}" target="_blank" rel="noopener">${p.brand === 'Wood racks' ? 'Current availability page' : 'Plant page on the current site'}${ico('out')}</a></div></div></div>`;
     d.showModal();
@@ -370,7 +374,7 @@
   /* ---------- Static bits ---------- */
   $('#rule-4').innerHTML = '<span class="slot on"></span>'.repeat(4);
   $('#rule-32').innerHTML = '<span class="slot on lc"></span>'.repeat(32);
-  $('#snap').textContent = snapshot;
+  $$('[data-snap]').forEach((el) => { el.textContent = snapshot; });
   const S = 'https://gardensolutionsplants.com/';
   $('#docs').innerHTML = [
     ['book', '2027 catalog', 'The flipbook on the current site', S + 'home/catalog/'],
