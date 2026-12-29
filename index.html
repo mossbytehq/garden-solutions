@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Garden Solutions wholesale | MossByte concept</title>
+  <meta name="description" content="A MossByte design concept that joins plant discovery, availability and wholesale ordering for Garden Solutions, LLC. Demo only.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3b36'/%3E%3Cg fill='%23b7cd35'%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5'/%3E%3C/g%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%233cb4b4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-display: "Young Serif", Georgia, serif;
+      --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+      --color-fir: #0c3b36;
+      --color-firdeep: #072a27;
+      --color-moss: #3f6b22;
+      --color-linen: #f8f6ec;
+      --color-sage: #e7efd8;
+      --color-line: #cdd8bd;
+      --color-ink: #18302c;
+      --color-soft: #4a5f5a;
+      --color-leek: #9b1c3f;
+      --color-lime: #b7cd35;   /* logo leaf */
+      --color-leaf: #6c9427;   /* logo leaf shadow */
+      --color-teal: #106e84;   /* logo wave */
+      --color-wave: #3cb4b4;   /* logo wave highlight, dark backgrounds only */
+    }
+    @layer base {
+      html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+      body { @apply bg-linen text-ink font-sans antialiased; }
+      h1, h2, h3 { text-wrap: balance; }
+      button, select, summary { cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+      .on-dark :focus-visible { outline-color: var(--color-lime); }
+      dialog::backdrop { background: rgb(7 42 39 / .6); }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; animation: none !important; }
+      }
+    }
+    @layer components {
+      .field { @apply block w-full min-h-11 rounded-md border border-soft/50 bg-white px-3 text-base text-ink; }
+      .field[aria-invalid="true"] { @apply border-leek; }
+      .lbl { @apply mb-1.5 block text-sm font-semibold text-ink; }
+      .btn, .btn-lime, .btn-fir, .btn-line { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 text-base font-semibold transition-colors duration-150; }
+      .btn-lime { @apply bg-lime text-firdeep hover:bg-white; }
+      .btn-fir { @apply bg-fir text-white hover:bg-teal; }
+      .btn-line { @apply border border-fir/40 text-fir hover:bg-sage; }
+      .txt { @apply font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal; }
+      .txt-i { @apply inline-flex items-center gap-1.5; }
+      .ico { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .find { @apply relative; }
+      .find > .ico { @apply pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-soft; }
+      .seg { @apply grid gap-1 rounded-lg bg-sage p-1; }
+      .seg label { @apply relative flex min-h-11 cursor-pointer items-center justify-center rounded-md px-3 text-center text-sm font-semibold text-soft; }
+      .seg input { @apply absolute inset-0 cursor-pointer opacity-0; }
+      .seg label:has(:checked) { @apply bg-fir text-white; }
+      .seg label:has(:focus-visible) { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+      .step { @apply inline-flex size-11 items-center justify-center text-xl font-semibold text-fir hover:bg-sage; }
+      .photo { @apply bg-moss object-cover; }
+    }
+    /* The plant tray: the unit every wholesale buyer orders in. */
+    .tray { background: var(--color-firdeep); border-radius: 14px; box-shadow: inset 0 0 0 2px #1d5a53; }
+    .cell { border-radius: 9px; overflow: hidden; box-shadow: inset 0 0 0 2px #041a18; }
+    .cell img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease-out; }
+    .cell:hover img, .cell:focus-visible img { transform: scale(1.08); }
+    .cell[aria-current="true"] { outline: 3px solid var(--color-lime); outline-offset: 1px; }
+    .slot { aspect-ratio: 1; border-radius: 4px; background: #fff; box-shadow: inset 0 0 0 1px var(--color-line); transition: background-color .2s; }
+    .slot.need { box-shadow: inset 0 0 0 2px var(--color-leaf); }
+    .slot.on { background: var(--color-leaf); box-shadow: none; }
+    .slot.lc { background: var(--color-teal); }
+    /* Mark only: the logo file has the company name below the mark, unreadable at header size. */
+    .mark { display: block; height: 44px; aspect-ratio: 130 / 141; overflow: hidden; }
+    .mark img { width: 100%; height: auto; display: block; }
+    /* Dropdowns: same closed box everywhere, spaced arrow */
+    select.field { appearance: none; padding-right: 2.25rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23106e84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .75rem center; }
+    select.field:hover:not([aria-invalid="true"]) { border-color: var(--color-teal); }
+    /* Styled open list where the browser supports it; others keep their native list */
+    @supports (appearance: base-select) {
+      select.field, select.field::picker(select) { appearance: base-select; }
+      select.field { display: flex; align-items: center; gap: .5rem; padding-right: .75rem; background-image: none; white-space: nowrap; overflow: hidden; }
+      select.field::picker-icon { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23106e84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E"); display: flex; align-items: center; margin-left: auto; transition: rotate .22s ease; }
+      select.field:open::picker-icon { rotate: 180deg; }
+      select.field::picker(select) {
+        margin-block: 4px; padding: 6px; max-height: min(20rem, 45vh); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-line) transparent;
+        border: 1px solid var(--color-teal); border-radius: 8px; background: #fff; color: var(--color-ink);
+        box-shadow: 0 8px 20px rgb(7 42 39 / .18);
+        opacity: 0; transform: translateY(-8px);
+        transition: opacity .15s ease-in, transform .15s ease-in, overlay .15s allow-discrete, display .15s allow-discrete;
+      }
+      select.field:open::picker(select) { opacity: 1; transform: none; transition-duration: .22s; transition-timing-function: cubic-bezier(.2,.7,.2,1); }
+      @starting-style { select.field:open::picker(select) { opacity: 0; transform: translateY(-8px); } }
+      select.field option { min-height: 44px; padding: 8px 10px; gap: 10px; align-items: center; border-radius: 5px; }
+      select.field option:hover, select.field option:focus-visible { background: var(--color-sage); outline: none; }
+      select.field option:checked { background: #d3e3b4; font-weight: 600; }
+      select.field option:checked:focus-visible { box-shadow: inset 0 0 0 2px var(--color-teal); }
+      select.field option::checkmark { order: 1; margin-left: auto; color: var(--color-teal); }
+      @media (prefers-reduced-motion: reduce) { select.field::picker-icon, select.field::picker(select) { transition: none !important; } }
+    }
+    /* Plant variety suggestions */
+    #suggest { opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .15s ease, transform .15s ease, visibility 0s .15s; }
+    #suggest.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    #suggest [aria-selected="true"] { background: #d3e3b4; }
+    /* Mobile menu: slides over the page, so nothing below it moves */
+    #menu { max-height: calc(100dvh - 8.5rem); overflow-y: auto; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .18s ease-in, visibility 0s .18s; }
+    #menu > div { transform: translateY(-.75rem); transition: transform .18s ease-in; }
+    #menu.open { visibility: visible; clip-path: inset(0); transition: clip-path .26s cubic-bezier(.2,.7,.2,1); }
+    #menu.open > div { transform: none; transition: transform .26s cubic-bezier(.2,.7,.2,1); }
+    #menuBtn path { transform-origin: center; transform-box: fill-box; transition: transform .22s ease, opacity .12s ease; }
+    #menuBtn[aria-expanded="true"] path:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    #menuBtn[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+    #menuBtn[aria-expanded="true"] path:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  </style>
+</head>
+<body>
+  <!-- Icons: one line-drawn set, used with <svg class="ico"><use href="#i-name"/></svg> -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+    <symbol id="i-plant" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4 3-7 8-7 0 5-3 8-8 8M12 15c0-3-2.5-5.5-7-5.5C5 13.5 8 16 12 16M7 21h10"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8v8a2 2 0 0 1-1 1.730l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.730l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8Z"/><path d="m3.300 7 8.700 5 8.700-5M12 22V12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.650a1 1 0 0 0-.220-.620l-3.480-4.350A1 1 0 0 0 17.520 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6M8 13h8M8 17h8M8 9h2"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12M15 9v12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.970 5.700a1.940 1.940 0 0 1-2.060 0L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.730 18-8-14a2 2 0 0 0-3.460 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.730-3ZM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.100 0-2-.900-2-2V4c0-1.100.900-2 2-2h10c1.100 0 2 .900 2 2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.170 6.810a1 1 0 0 0-3.990-3.990L3.840 16.170a2 2 0 0 0-.500.830l-1.320 4.350a.500.500 0 0 0 .620.620l4.350-1.320a2 2 0 0 0 .830-.500ZM15 5l4 4"/></symbol>
+  </svg>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-3">Skip to content</a>
+
+  <p class="bg-lime px-4 py-2 text-center text-sm font-medium text-firdeep">
+    <strong>MossByte concept.</strong> A demo, not the official Garden Solutions site. No order is ever sent.
+    <a class="underline underline-offset-2" href="https://gardensolutionsplants.com/">Visit the real site<svg class="ico ml-1 inline align-[-.15em] max-sm:hidden" aria-hidden="true"><use href="#i-out"/></svg></a>
+  </p>
+
+  <header class="on-dark sticky top-0 z-30 bg-fir text-white">
+    <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 sm:gap-4 sm:px-6">
+      <a href="#top" class="mr-auto flex items-center gap-2.5 whitespace-nowrap font-display text-lg leading-tight sm:gap-3 sm:text-2xl"><span class="mark shrink-0"><img src="https://gardensolutionsplants.com/wp-content/uploads/2020/03/GS_logo_W.png" alt="" width="130" height="178"></span><span class="leading-[1.1]">Garden <br class="sm:hidden">Solutions</span></a>
+      <nav aria-label="Main" class="hidden gap-1 lg:flex" id="nav-desktop">
+        <a class="flex min-h-11 items-center px-3 font-medium hover:text-lime" href="#catalog">Catalog</a>
+        <a class="flex min-h-11 items-center px-3 font-medium hover:text-lime" href="#availability">Availability</a>
+        <a class="flex min-h-11 items-center px-3 font-medium hover:text-lime" href="#minimums">Order minimums</a>
+        <a class="flex min-h-11 items-center px-3 font-medium hover:text-lime" href="#forms">Forms and contact</a>
+      </nav>
+      <a href="#order" class="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-md bg-lime px-3 font-semibold sm:px-4 text-firdeep hover:bg-white">
+        <svg class="ico max-[359px]:hidden" aria-hidden="true"><use href="#i-list"/></svg><span><span class="max-sm:sr-only">Your order:&nbsp;</span><span id="head-count" class="tabular-nums"></span></span>
+      </a>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" title="Open menu" class="-mr-2.5 inline-flex size-11 shrink-0 items-center justify-center rounded-md lg:hidden"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+    </div>
+    <nav id="menu" aria-label="Mobile" class="absolute inset-x-0 top-full border-y border-white/25 bg-firdeep lg:hidden">
+      <div class="mx-auto grid max-w-7xl px-4 py-3 text-lg font-medium sm:px-6">
+        <a class="flex items-center gap-3 py-2.5 hover:text-lime" href="#catalog"><svg class="ico text-lime" aria-hidden="true"><use href="#i-plant"/></svg>Catalog</a>
+        <a class="flex items-center gap-3 py-2.5 hover:text-lime" href="#availability"><svg class="ico text-lime" aria-hidden="true"><use href="#i-cal"/></svg>Availability</a>
+        <a class="flex items-center gap-3 py-2.5 hover:text-lime" href="#minimums"><svg class="ico text-lime" aria-hidden="true"><use href="#i-box"/></svg>Order minimums</a>
+        <a class="flex items-center gap-3 py-2.5 hover:text-lime" href="#forms"><svg class="ico text-lime" aria-hidden="true"><use href="#i-file"/></svg>Forms and contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="on-dark bg-fir text-white">
+      <div class="mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 lg:pb-14 lg:pt-14">
+        <div class="grid items-end gap-x-12 gap-y-6 lg:grid-cols-12">
+          <h1 class="font-display text-[2.6rem] leading-[1.04] sm:text-6xl lg:col-span-7 lg:text-7xl">Discover your next best-selling plants.</h1>
+          <div class="lg:col-span-5">
+            <p class="max-w-[52ch] text-lg leading-relaxed text-white/85">Hardy hens and chicks, sedums, ajugas and tender succulents, bred and grown in Zeeland, Michigan. Find a plant, see the weeks it ships and build a wholesale order in one place.</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="btn-lime" href="#catalog"><svg class="ico max-sm:hidden" aria-hidden="true"><use href="#i-search"/></svg>Browse the catalog</a>
+              <a class="btn border border-white/50 text-white hover:bg-white hover:text-fir" href="#order"><svg class="ico max-sm:hidden" aria-hidden="true"><use href="#i-list"/></svg>Build an order</a>
+            </div>
+          </div>
+        </div>
+        <div class="tray mt-9 grid grid-cols-6 gap-1.5 p-1.5 sm:gap-2.5 sm:p-2.5 lg:grid-cols-9" id="hero-tray" aria-label="An 18-count tray of plants. Choose one for details." role="group"></div>
+        <p class="mt-3 min-h-12 text-base text-white/85" id="hero-caption"></p>
+      </div>
+    </section>
+
+    <!-- Availability -->
+    <section id="availability" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      <div class="grid gap-x-12 gap-y-4 lg:grid-cols-12">
+        <h2 class="font-display text-3xl leading-tight sm:text-4xl lg:col-span-5">Start with the week you need plants</h2>
+        <p class="max-w-[60ch] text-lg leading-relaxed text-soft lg:col-span-7">Each bar counts the tray options with stock listed that week. Pick a week to filter the catalog and set the ship week on your order.</p>
+      </div>
+      <div class="mt-8 overflow-x-auto pb-2" tabindex="0" role="region" aria-label="Tray options by ship week">
+        <div id="weeks" class="grid min-w-[980px] items-end gap-1" style="grid-template-columns:repeat(36,minmax(0,1fr))"></div>
+        <div id="months" class="mt-2 grid min-w-[980px] gap-1 border-t border-line pt-2 text-sm text-soft" style="grid-template-columns:repeat(36,minmax(0,1fr))"></div>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-soft">
+        <span class="flex items-center gap-2"><span class="size-3 rounded-sm bg-teal"></span>Retail-ready and racks</span>
+        <span class="flex items-center gap-2"><span class="size-3 rounded-sm bg-leaf"></span>Liners and plugs</span>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg bg-sage px-5 py-4">
+        <p id="week-summary" class="mr-auto text-lg" aria-live="polite"></p>
+        <a class="btn-fir" href="#catalog" id="week-go"><svg class="ico" aria-hidden="true"><use href="#i-plant"/></svg>Show these plants</a>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="border-t border-line">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+        <h2 class="font-display text-3xl leading-tight sm:text-4xl">Wholesale catalog</h2>
+        <form id="filters" class="mt-6" onsubmit="return false">
+          <div class="grid gap-4 lg:grid-cols-12">
+            <div class="lg:col-span-5">
+              <label class="lbl" for="f-q">Plant variety</label>
+              <div class="find"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input class="field pl-10" id="f-q" type="search" autocomplete="off" placeholder="e.g. Gold Nugget" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+                <ul id="suggest" role="listbox" aria-label="Matching plants" class="absolute inset-x-0 top-full z-20 mt-1 rounded-lg border border-teal bg-white p-1.5 shadow-[0_8px_20px_rgb(7_42_39/.18)]"></ul></div>
+            </div>
+            <fieldset class="lg:col-span-7">
+              <legend class="lbl">Format</legend>
+              <div class="seg grid-cols-2 sm:grid-cols-4" id="f-fmt">
+                <label><input type="radio" name="fmt" value="" checked>All</label>
+                <label><input type="radio" name="fmt" value="retail">Retail-ready</label>
+                <label><input type="radio" name="fmt" value="liner">Liners</label>
+                <label><input type="radio" name="fmt" value="rack">Wood racks</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div><label class="lbl" for="f-brand">Brand</label><select class="field" id="f-brand"></select></div>
+            <div><label class="lbl" for="f-type">Plant type</label><select class="field" id="f-type"></select></div>
+            <div><label class="lbl" for="f-pack">Pack size</label><select class="field" id="f-pack"></select></div>
+            <div><label class="lbl" for="f-week">Ships in</label><select class="field" id="f-week"></select></div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p id="result-count" class="mr-auto font-semibold" aria-live="polite"></p>
+            <label class="flex min-h-11 cursor-pointer items-center gap-2.5 font-medium"><input id="f-new" type="checkbox" class="size-5 accent-fir">New for 2027</label>
+            <button type="button" class="txt txt-i min-h-11" id="f-clear" hidden><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Clear filters</button>
+          </div>
+        </form>
+        <ul id="cards" class="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"></ul>
+        <div id="empty" hidden class="mt-6 rounded-lg bg-sage px-6 py-12 text-center">
+          <p class="font-display text-2xl">No trays match those filters</p>
+          <p class="mx-auto mt-2 max-w-[48ch] text-soft">Try another ship week or pack size. Most retail-ready trays start shipping in mid February.</p>
+          <button type="button" class="btn-fir mt-5" id="empty-clear"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>Clear filters</button>
+        </div>
+        <div class="mt-10 text-center"><button type="button" class="btn-line" id="more"></button></div>
+      </div>
+    </section>
+
+    <!-- Order builder -->
+    <section id="order" class="bg-sage">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+        <div class="flex flex-wrap items-end gap-x-8 gap-y-4">
+          <div class="mr-auto max-w-[60ch]">
+            <h2 class="font-display text-3xl leading-tight sm:text-4xl">Build an order</h2>
+            <p class="mt-3 text-lg leading-relaxed text-soft">Prices come from the 2027 order form. Garden Solutions staff confirm final availability and freight.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span class="text-sm font-semibold">Load a sample order</span>
+            <button type="button" class="txt min-h-11" data-sample="boxed">Hardy starter</button>
+            <button type="button" class="txt min-h-11" data-sample="liners">Grower liners</button>
+            <button type="button" class="txt min-h-11" data-sample="freight">Living Canvas freight</button>
+          </div>
+        </div>
+
+        <div class="mt-8 grid items-start gap-6 lg:grid-cols-12">
+          <div class="space-y-6 lg:col-span-7">
+            <div class="rounded-xl bg-linen p-5 sm:p-6">
+              <h3 class="font-display text-xl">Ship week and destination</h3>
+              <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-6">
+                <div class="col-span-2 sm:col-span-6"><label class="lbl" for="o-week">Requested ship week</label><select class="field" id="o-week"></select></div>
+                <div class="col-span-2 sm:col-span-3"><label class="lbl" for="o-city">City</label><input class="field" id="o-city" autocomplete="off"></div>
+                <div class="sm:col-span-2"><label class="lbl" for="o-state">State</label><select class="field" id="o-state" aria-describedby="e-state"></select><p id="e-state" class="mt-1 text-sm font-medium text-leek"></p></div>
+                <div class="sm:col-span-1"><label class="lbl" for="o-zip">ZIP</label><input class="field px-2" id="o-zip" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="e-zip"></div>
+                <p id="e-zip" class="text-sm font-medium text-leek empty:hidden col-span-2 sm:col-span-6"></p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-linen p-5 sm:p-6">
+              <h3 class="font-display text-xl">Add trays</h3>
+              <div class="seg mt-4 grid-cols-3" id="o-fmt" role="group" aria-label="Order format">
+                <label><input type="radio" name="ofmt" value="retail" checked>Retail-ready</label>
+                <label><input type="radio" name="ofmt" value="liner">Liners</label>
+                <label><input type="radio" name="ofmt" value="rack">Wood racks</label>
+              </div>
+              <p class="mt-3 text-soft" id="o-fmt-note"></p>
+              <label class="lbl mt-4" for="o-q">Find a plant for this ship week</label>
+              <div class="find"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input class="field pl-10" id="o-q" type="search" autocomplete="off" placeholder="Plant or brand"></div>
+              <ul id="o-results" class="mt-3 divide-y divide-line"></ul>
+              <p id="o-results-note" class="mt-3 text-sm text-soft" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white p-5 sm:p-6 lg:col-span-5">
+            <div class="flex items-center gap-4">
+              <h3 class="mr-auto font-display text-2xl">Your order</h3>
+              <button type="button" class="txt txt-i min-h-11 text-sm" id="o-clear"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>Remove all</button>
+            </div>
+            <p id="o-sample" class="text-sm text-soft empty:hidden"></p>
+            <ul id="o-lines" class="mt-2 divide-y divide-line"></ul>
+            <div id="o-meter" class="mt-5"></div>
+            <div id="o-alert" class="mt-4 empty:hidden"></div>
+            <dl id="o-totals" class="mt-5 space-y-2 border-t border-line pt-5"></dl>
+            <button type="button" class="btn-fir mt-5 w-full" id="o-preview"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>Preview order request</button>
+            <p class="mt-3 text-sm text-soft">This is a demo. Previewing sends nothing to Garden Solutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimums -->
+    <section id="minimums" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+      <h2 class="font-display text-3xl leading-tight sm:text-4xl">Order minimums and ship windows</h2>
+      <div class="mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div class="lg:col-span-3">
+          <div class="grid w-32 grid-cols-4 gap-1.5" aria-hidden="true" id="rule-4"></div>
+          <h3 class="mt-4 font-display text-2xl">4 trays for most plants</h3>
+          <p class="mt-2 leading-relaxed text-soft">Mix and match any combination of full trays. They pack four to a box.</p>
+        </div>
+        <div class="lg:col-span-4">
+          <div class="grid w-64 max-w-full grid-cols-8 gap-1.5" aria-hidden="true" id="rule-32"></div>
+          <h3 class="mt-4 font-display text-2xl">32 trays with Living Canvas</h3>
+          <p class="mt-2 leading-relaxed text-soft">Tender succulents travel on a wood rack by FedEx Freight so they arrive undamaged. Any Garden Solutions trays count toward the 32.</p>
+        </div>
+        <div class="lg:col-span-5">
+          <table class="w-full text-left">
+            <caption class="pb-3 text-left font-display text-2xl">Published ship windows</caption>
+            <tbody class="divide-y divide-line border-y border-line">
+              <tr><th scope="row" class="py-3 pr-4 font-medium">Tight &amp; Tidy liners</th><td class="py-3 text-right">Year round</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-medium">All other liners</th><td class="py-3 text-right">Weeks 36 to 26</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-medium">Living Canvas, retail-ready</th><td class="py-3 text-right">Weeks 9 to 26</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-medium">All other retail-ready</th><td class="py-3 text-right">Weeks 7 to 26</td></tr>
+              <tr><th scope="row" class="py-3 pr-4 font-medium">Fall retail-ready rack</th><td class="py-3 text-right">Weeks 32 to 41</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Existing documents -->
+    <section id="forms" class="border-t border-line">
+      <div class="mx-auto grid max-w-7xl gap-x-12 gap-y-8 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
+        <div class="lg:col-span-5">
+          <h2 class="font-display text-3xl leading-tight sm:text-4xl">Prefer the paperwork?</h2>
+          <p class="mt-4 max-w-[50ch] text-lg leading-relaxed text-soft">The current Garden Solutions forms and catalog are still here. These links open the company's own files.</p>
+          <address class="mt-6 not-italic leading-relaxed">
+            <strong>Garden Solutions, LLC</strong>
+            <span class="mt-1 flex items-center gap-2"><svg class="ico text-teal" aria-hidden="true"><use href="#i-pin"/></svg>PO Box 52, Zeeland, MI 49464</span>
+            <a class="txt mt-1 flex w-fit items-center gap-2" href="mailto:sales@gardensolutionsplants.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>sales@gardensolutionsplants.com</a>
+          </address>
+        </div>
+        <ul class="divide-y divide-line border-y border-line lg:col-span-7" id="docs"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="on-dark bg-firdeep text-white">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:px-6 lg:grid-cols-12">
+      <div class="flex items-center gap-6 lg:col-span-4"><img src="https://gardensolutionsplants.com/wp-content/uploads/2020/03/GS_logo_W.png" alt="Garden Solutions logo" width="104" height="142" class="h-auto w-26" loading="lazy"><p class="font-display text-2xl leading-tight">A MossByte concept</p></div>
+      <div class="space-y-3 leading-relaxed text-white/80 lg:col-span-8">
+        <p>This is an independent design demo. MossByte is not affiliated with Garden Solutions, LLC, and no order, message or payment can be placed here.</p>
+        <p>Prices come from the published 2027 order form. Stock is a copy of the public availability sheet from <span id="snap"></span> and does not update. Plant names, the logo, trademarks and photographs belong to Garden Solutions, LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="plant-dialog" class="m-auto w-[min(56rem,calc(100%-2rem))] max-h-[90vh] overflow-y-auto rounded-xl bg-linen p-0 text-ink" aria-labelledby="pd-title"></dialog>
+  <dialog id="preview-dialog" class="m-auto w-[min(44rem,calc(100%-2rem))] max-h-[90vh] overflow-y-auto rounded-xl bg-white p-0 text-ink" aria-labelledby="pv-title"></dialog>
+  <div id="toast" role="status" class="pointer-events-none fixed inset-x-4 bottom-5 z-40 mx-auto w-fit max-w-md rounded-lg bg-firdeep px-5 py-3 text-center font-medium text-white opacity-0 transition-opacity duration-200"></div>
+
+  <noscript><p class="p-8 text-center">This demo needs JavaScript for the catalog and order builder.</p></noscript>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
